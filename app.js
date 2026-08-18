@@ -2,6 +2,9 @@ const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
 const errorHandler = require('./middleware/error.middleware');
+require('./config/dotenv');
+const connectDB = require('./config/db');
+connectDB().catch(err => console.error('DB connection error:', err.message));
 
 const app = express();
 
@@ -21,6 +24,20 @@ app.use('/api/reports', require('./routes/report.routes'));
 
 // Health
 app.get('/api/health', (_, res) => res.json({ status: 'SmartPOS Pro API ✅', time: new Date() }));
+
+// API base info
+app.get('/api', (_, res) => res.json({
+  status: 'SmartPOS Pro API ✅',
+  health: '/api/health',
+  endpoints: {
+    auth: '/api/auth',
+    users: '/api/users',
+    products: '/api/products',
+    categories: '/api/categories',
+    orders: '/api/orders',
+    reports: '/api/reports'
+  }
+}));
 
 // optional root landing page for deploys (avoid 404 noise)
 app.get('/', (req, res) => {
