@@ -9,7 +9,21 @@ connectDB().catch(err => console.error('DB connection error:', err.message));
 const app = express();
 
 // Middleware
-app.use(cors({ origin: ['http://localhost:3000', 'https://pos-theta-livid.vercel.app'], credentials: true }));
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://pos-theta-livid.vercel.app',
+  'https://posb-sage.vercel.app',
+];
+if (process.env.VERCEL_URL) allowedOrigins.push(`https://${process.env.VERCEL_URL}`);
+if (process.env.FRONTEND_URL) allowedOrigins.push(process.env.FRONTEND_URL);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Not allowed by CORS'));
+  },
+  credentials: true
+}));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 if (process.env.NODE_ENV === 'development') app.use(morgan('dev'));
