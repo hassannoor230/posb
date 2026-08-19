@@ -13,6 +13,7 @@ const allowedOrigins = [
   'http://localhost:3000',
   'https://pos-theta-livid.vercel.app',
   'https://posb-sage.vercel.app',
+  'https://pos-coral-seven-16.vercel.app',
 ];
 if (process.env.VERCEL_URL) allowedOrigins.push(`https://${process.env.VERCEL_URL}`);
 if (process.env.FRONTEND_URL) allowedOrigins.push(process.env.FRONTEND_URL);
