@@ -8,7 +8,7 @@ const Product = require('../models/Product');
 const Order = require('../models/Order');
 
 const seed = async () => {
-  await mongoose.connect(process.env.MONGO_URI);
+  await mongoose.connect(process.env.MONGODB_URI || process.env.MONGO_URI);
   console.log('🌱 Connected — seeding database...');
 
   await User.deleteMany({});
